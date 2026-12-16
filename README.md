@@ -1,6 +1,6 @@
 # t34-active.github.io
 
-陈思腾（720）的个人主页。手写 HTML / CSS / JavaScript，没有框架、构建步骤和第三方追踪。
+陈思腾（720）的个人主页。手写 HTML / CSS / JavaScript，没有前端框架和第三方追踪。样式以 `style.css` 为主，Tailwind 只用来写新区块的布局工具类，产物已提交，GitHub Pages 不需要构建。
 
 线上地址：<https://t34-active.github.io/>
 
@@ -22,10 +22,13 @@ npx serve .
 index.html              页面结构、SEO/OG、项目详情模板
 404.html                404 页
 assets/
-  css/style.css         全部样式（设计 token 在 :root）
+  css/style.css         组件样式与设计 token（在 @layer components 里）
+  css/tailwind.src.css  Tailwind 入口：主题映射 + 内容扫描
+  css/tailwind.css      构建产物（已提交，勿手改）
   js/data.js            GitHub 数据（自动生成，勿手改）
   js/main.js            交互：主题、导航、滚动、弹层、热力图
   img/                  头像、OG 图、touch icon
+package.json            Tailwind CLI 脚本
 scripts/sync-github.mjs 拉取 GitHub 数据并生成 data.js
 favicon.svg
 robots.txt / sitemap.xml
@@ -47,6 +50,19 @@ node scripts/sync-github.mjs
 - 页面正文、章节：`index.html`
 - 五个项目详情：`index.html` 末尾的 `<template id="case-*">`
 - 颜色、字号、间距：`assets/css/style.css` 顶部 `:root` 与 `[data-theme="light"]`
+
+## 样式
+
+- 组件和定制件写在 `assets/css/style.css`，整体放在 `@layer components`，Tailwind 的工具类才能覆盖它们。
+- 新区块的布局、间距、字号直接用 Tailwind 工具类，例如 demo 区；颜色、圆角、字体走 `tailwind.src.css` 里映射好的 token（`border-line`、`rounded-card`、`text-muted` 等）。
+- 改完 HTML 后重新生成工具类：
+
+```bash
+npm install          # 首次
+npm run build:css
+```
+
+`assets/css/tailwind.css` 是提交进仓库的产物；本地开发也可以 `npm run watch:css`。
 
 ## 部署
 

@@ -1,0 +1,14 @@
+{
+  "name": "t34-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "陈思腾（720）的个人主页。静态站，Tailwind 只用来写新区块的布局工具类，组件样式仍在 style.css。",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

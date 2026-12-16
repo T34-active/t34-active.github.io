@@ -1,0 +1,34 @@
+/* 只在这里加 Tailwind 的接口层：主题 token 映射到站点已有的 CSS 变量，
+   不引入 preflight，避免动到 style.css 里已经调好的排版。 */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../../index.html";
+@source "../../404.html";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+
+  --radius-card: var(--radius-lg);
+  --radius-panel: var(--radius);
+
+  --ease-soft: var(--ease);
+  --shadow-demo: 0 26px 60px -34px var(--accent-glow);
+
+  --breakpoint-tab: 720px;
+}

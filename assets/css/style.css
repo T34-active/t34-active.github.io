@@ -3,6 +3,11 @@
    手写 CSS，无框架。暗色为默认，[data-theme="light"] 覆盖。
    ========================================================================== */
 
+@layer theme, base, components, utilities;
+
+/* 组件样式都在这一层，tailwind.css 的 utilities 才能按预期覆盖。 */
+@layer components {
+
 /* ---------- tokens ---------- */
 :root {
   --bg: #08080a;
@@ -1324,102 +1329,6 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
     color 0.35s var(--ease), fill 0.35s, stroke 0.35s !important;
 }
 
-/* ---------- live demos ---------- */
-.demos-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-  margin: 64px 0 22px;
-}
-.demos-note { font-size: 13px; color: var(--faint); }
-
-.demos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.demo {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease),
-    box-shadow 0.35s var(--ease);
-}
-.demo:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-3px);
-  box-shadow: 0 26px 60px -34px var(--accent-glow);
-}
-.js .demo.reveal.is-in:hover { transform: translateY(-3px); }
-
-.demo-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-}
-.demo-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
-.demo-bar i:nth-child(1) { background: #ff5f57; }
-.demo-bar i:nth-child(2) { background: #febc2e; }
-.demo-bar i:nth-child(3) { background: #28c840; }
-.demo-url {
-  margin-left: 10px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--faint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.demo-shot {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--bg-2);
-}
-.demo-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transform: scale(1.004);
-  transition: transform 0.7s var(--ease);
-}
-.demo:hover .demo-shot img { transform: scale(1.035); }
-
-.demo-copy { display: block; padding: 16px 20px 18px; }
-.demo-name { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-.demo-desc {
-  display: block;
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.demo-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--accent-text);
-}
-.demo-go svg { width: 12px; height: 12px; transition: transform 0.3s var(--ease); }
-.demo:hover .demo-go svg { transform: translate(2px, -2px); }
-
 /* ---------- responsive ---------- */
 @media (min-width: 1400px) {
   .rail { display: block; }
@@ -1459,8 +1368,6 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
   .stat { padding: 4px 18px; }
   .stat strong { font-size: 40px; }
   .oss-side { grid-template-columns: 1fr; }
-  .demos { grid-template-columns: 1fr; gap: 18px; }
-  .demos-head { margin-top: 46px; flex-direction: column; align-items: flex-start; gap: 4px; }
   .heatmap-head { flex-direction: column; align-items: flex-start; gap: 14px; }
   .heatmap-side { gap: 20px; }
   .heatmap-foot { flex-direction: column; align-items: flex-start; }
@@ -1514,3 +1421,5 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
   .profile-card, .stat, .cap, .repo-card, .heatmap-panel { border-color: #ccc; background: none; }
   a { text-decoration: underline; }
 }
+
+} /* @layer components */
