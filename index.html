@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陈思腾 · 前端开发工程师｜720</title>
+<meta name="description" content="陈思腾（720 / @T34-active），6 年金融支付前端：代付资金链路、银联 UMS 自助进件、6 险种投保矩阵、9 套系统 18 站交付；MDN 中文文档 783 个已合并 PR。深圳。">
+<meta name="author" content="陈思腾">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://t34-active.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="陈思腾 · 720">
+<meta property="og:title" content="陈思腾 · 前端开发工程师">
+<meta property="og:description" content="把重复的业务收敛成模板，把不能出错的链路守住。6 年金融支付前端，深圳。">
+<meta property="og:url" content="https://t34-active.github.io/">
+<meta property="og:image" content="https://t34-active.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="陈思腾 · 前端开发工程师">
+<meta name="twitter:description" content="6 年金融支付前端 · MDN 中文文档贡献者 · 深圳">
+<meta name="twitter:image" content="https://t34-active.github.io/assets/img/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // 在首屏绘制前定主题，避免闪白；同时标记 JS 可用（无 JS 时内容照常显示）。
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var q = /[?&]theme=(light|dark)/.exec(location.search);
+    var theme = (q && q[1]) || saved || 'dark';
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f3ef' : '#08080a');
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "陈思腾",
+  "alternateName": "720",
+  "url": "https://t34-active.github.io/",
+  "image": "https://t34-active.github.io/assets/img/portrait.jpg",
+  "jobTitle": "前端开发工程师",
+  "email": "mailto:a591342974@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "深圳", "addressCountry": "CN" },
+  "worksFor": { "@type": "Organization", "name": "深圳市新时空智能系统有限公司" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "湖南文理学院" },
+    { "@type": "CollegeOrUniversity", "name": "惠州经济职业技术学院" }
+  ],
+  "sameAs": [
+    "https://github.com/T34-active",
+    "https://github.com/mdn/translated-content/pulls?q=is%3Apr+author%3AT34-active"
+  ],
+  "knowsAbout": ["Vue 3", "TypeScript", "uni-app", "支付系统", "保险系统", "MDN 中文文档"]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="陈思腾 · 回到顶部">
+      <span class="brand-mark">720</span>
+      <span class="brand-text">陈思腾<em>FRONTEND ENGINEER</em></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#work">项目</a>
+      <a href="#opensource">开源</a>
+      <a href="#skills">能力</a>
+      <a href="#path">轨迹</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/T34-active" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.6-.2.6-.5v-1.9c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.6.6.6 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+      </a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav" hidden>
+  <nav aria-label="移动端导航">
+    <a href="#about"><span>01</span>关于</a>
+    <a href="#work"><span>02</span>项目</a>
+    <a href="#opensource"><span>03</span>开源</a>
+    <a href="#skills"><span>04</span>能力</a>
+    <a href="#path"><span>05</span>轨迹</a>
+    <a href="#contact"><span>06</span>联系</a>
+  </nav>
+  <p class="mobile-nav-foot"><a href="mailto:a591342974@gmail.com">a591342974@gmail.com</a></p>
+</div>
+
+<aside class="rail" aria-label="章节导航">
+  <ol>
+    <li><a href="#about"><i>01</i><span>关于</span></a></li>
+    <li><a href="#work"><i>02</i><span>项目</span></a></li>
+    <li><a href="#opensource"><i>03</i><span>开源</span></a></li>
+    <li><a href="#skills"><i>04</i><span>能力</span></a></li>
+    <li><a href="#path"><i>05</i><span>轨迹</span></a></li>
+    <li><a href="#contact"><i>06</i><span>联系</span></a></li>
+  </ol>
+</aside>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="wrap hero-grid-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="pulse"></span>FRONTEND ENGINEER<span class="sep">/</span>金融支付<span class="sep">/</span>深圳</p>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="hero-name">陈思腾</span>
+          <span class="hero-alias">aka <b>720</b> · @T34-active</span>
+        </h1>
+        <p class="hero-statement reveal" style="--d:.08s">把重复的业务收敛成<em>模板</em>，<br>把不能出错的链路<em>守住</em>。</p>
+        <p class="hero-lede reveal" style="--d:.16s">6 年金融支付前端。代付资金链路、银联 UMS 自助进件、6 个险种的投保矩阵、一次立项的 9 套系统 18 站，都在我手里交付上线。工作之外，在 MDN 中文文档合并了 783 个 PR。</p>
+        <div class="hero-cta reveal" style="--d:.24s">
+          <a class="btn btn-primary" href="#work">看项目<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://github.com/T34-active" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-quiet" href="mailto:a591342974@gmail.com">写封邮件</a>
+        </div>
+      </div>
+
+      <aside class="profile-card reveal" style="--d:.18s" aria-label="个人名片">
+        <div class="profile-scan" aria-hidden="true"></div>
+        <div class="profile-top">
+          <div class="avatar-wrap">
+            <img class="avatar" src="assets/img/portrait.jpg" alt="陈思腾" width="108" height="108" loading="eager">
+            <span class="avatar-dot" aria-hidden="true"></span>
+          </div>
+          <div class="profile-id">
+            <p class="mono-label">PROFILE / 2026</p>
+            <strong>陈思腾</strong>
+            <p>前端开发工程师</p>
+          </div>
+        </div>
+        <dl class="profile-facts">
+          <div><dt>NOW</dt><dd>新时空智能系统</dd></div>
+          <div><dt>BASE</dt><dd>深圳 · China</dd></div>
+          <div><dt>SINCE</dt><dd>2021.04</dd></div>
+          <div><dt>FOCUS</dt><dd>支付 / 保险 / 后台</dd></div>
+        </dl>
+        <div class="profile-status"><span class="status-dot" aria-hidden="true"></span>开放机会 · 前端 / 全栈</div>
+        <p class="profile-foot mono">MDN zh-CN · 783 MERGED PRs</p>
+      </aside>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>VUE 3</span><i>◆</i><span>TYPESCRIPT</span><i>◆</i><span>UNI-APP</span><i>◆</i><span>VITE</span><i>◆</i><span>PINIA</span><i>◆</i><span>ECHARTS</span><i>◆</i><span>PLAYWRIGHT</span><i>◆</i><span>VITEST</span><i>◆</i><span>PNPM</span><i>◆</i><span>GITHUB ACTIONS</span><i>◆</i><span>NGINX</span><i>◆</i>
+        <span>VUE 3</span><i>◆</i><span>TYPESCRIPT</span><i>◆</i><span>UNI-APP</span><i>◆</i><span>VITE</span><i>◆</i><span>PINIA</span><i>◆</i><span>ECHARTS</span><i>◆</i><span>PLAYWRIGHT</span><i>◆</i><span>VITEST</span><i>◆</i><span>PNPM</span><i>◆</i><span>GITHUB ACTIONS</span><i>◆</i><span>NGINX</span><i>◆</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>01</i> ABOUT</p>
+        <h2 id="aboutTitle">关于<em>把差异收进配置，把踩坑写成文档</em></h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="lead">我是陈思腾，网上叫 720。2021 年 4 月进新时空做前端，主线是支付。</p>
+          <p>第一年做代付 App 的钱包和资金流水——绑卡、支付密码、余额、流水，这些地方错一次就是事故，所以报文加密、防调试加固、敏感操作二次校验是一层层加上去的。后来接银联商务 UMS 的自助进件，80 多个页面，从信息采集一路跟到入网查询。</p>
+          <p>再往后是复制改造：保险投保页抽成模板，复制到 6 个险种；今年一次立项交付 9 套管理端，双品牌双环境 18 个站点，同一个后台壳改配置出来。</p>
+          <p>重复的业务我不太愿意做第二遍手工。能配置化的差异就塞进 env，能从接口生成的类型就不手写，踩过的坑至少写成别人能直接用的文档。做不到的时候，我会承认是没抽象好。</p>
+          <p class="about-now"><span>最近</span>在补 Java 和后端，学习记录放在 <a href="https://github.com/T34-active/java-for-frontend-devs" target="_blank" rel="noopener noreferrer">java-for-frontend-devs</a>。</p>
+        </div>
+
+        <div class="principles reveal" style="--d:.1s">
+          <h3 class="mono-label">工作方式 / PRINCIPLES</h3>
+          <ol>
+            <li>
+              <span>01</span>
+              <div><strong>重复的不做第二遍</strong><p>9 套系统共用一套工程结构。新增一个品牌是改配置，不是新开项目。</p></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>文档和代码一起交付</strong><p>接口文档、缺失接口清单、踩坑记录，和功能一起算交付物。</p></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>高敏业务多做一层</strong><p>资金链路的加密、防调试、二次校验，宁可多一层，也不要事后补。</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-band" aria-label="关键数字">
+      <div class="wrap stats-grid">
+        <div class="stat reveal"><strong><span data-count="6">6</span><i>年</i></strong><p>金融支付前端</p></div>
+        <div class="stat reveal" style="--d:.05s"><strong><span data-count="18">18</span><i>站</i></strong><p>双品牌 × 双环境</p></div>
+        <div class="stat reveal" style="--d:.1s"><strong><span data-count="193">193</span><i>个</i></strong><p>后台页面视图</p></div>
+        <div class="stat reveal" style="--d:.15s"><strong><span data-count="783">783</span><i>个</i></strong><p>MDN 已合并 PR</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section class="section" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>02</i> SELECTED WORK</p>
+        <h2 id="workTitle">项目<em>五个真实交付，点开看细节</em></h2>
+        <p class="sec-note">按时间倒序。<span>数字来自实际交付</span>，不是估算。</p>
+      </header>
+
+      <ol class="work-list">
+        <li class="reveal">
+          <button class="work-row" type="button" data-case="daifu" aria-haspopup="dialog">
+            <span class="work-no">01</span>
+            <span class="work-body">
+              <span class="work-title">代付金融应用</span>
+              <span class="work-sub">用户端钱包 · 资金流水 · 绑卡 · 支付密码 · 双后台</span>
+              <span class="work-metrics"><i>2021 — 至今</i><i>4 端</i><i>2 品牌</i><i>40+ 页面</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="work-row" type="button" data-case="ums" aria-haspopup="dialog">
+            <span class="work-no">02</span>
+            <span class="work-body">
+              <span class="work-title">银联商户自助进件</span>
+              <span class="work-sub">UMS 自助签约 · 采集 / 先审 / 推送银商 / 对公验证 / 签约 / 入网查询</span>
+              <span class="work-metrics"><i>80+ 页面</i><i>双入口</i><i>全流程留痕</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="work-row" type="button" data-case="insurance" aria-haspopup="dialog">
+            <span class="work-no">03</span>
+            <span class="work-body">
+              <span class="work-title">保险投保页矩阵</span>
+              <span class="work-sub">6 个险种投保 H5 · 保单查询 · 保险商城小程序 · 人保 / 平安 / 中华联合 / 土巴兔</span>
+              <span class="work-metrics"><i>2026</i><i>6 险种</i><i>70+ 组件 / 险种</i><i>12 条 E2E</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="work-row" type="button" data-case="nine" aria-haspopup="dialog">
+            <span class="work-no">04</span>
+            <span class="work-body">
+              <span class="work-title">天地一体化九系统</span>
+              <span class="work-sub">FE3 / FE4 · 货运跟踪 · 智能仓储 · 物流优化 · 客户画像 · 卫星链路 · 账户 · 客户管理</span>
+              <span class="work-metrics"><i>2026</i><i>9 套系统</i><i>18 站</i><i>193 视图</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="work-row" type="button" data-case="trace" aria-haspopup="dialog">
+            <span class="work-no">05</span>
+            <span class="work-body">
+              <span class="work-title">投保可回溯系统</span>
+              <span class="work-sub">按单号拉取录制数据，逐帧还原投保操作 · 监管留痕</span>
+              <span class="work-metrics"><i>2025 — 2026</i><i>0 → 1</i><i>最深 8 层</i><i>4 类脱敏</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== OPEN SOURCE ===== -->
+  <section class="section" id="opensource" aria-labelledby="ossTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>03</i> OPEN SOURCE</p>
+        <h2 id="ossTitle">开源<em>MDN 中文文档是主要战场</em></h2>
+        <p class="sec-note">另外维护几个自己的仓库，能跑的都在线。</p>
+      </header>
+
+      <div class="oss-grid">
+        <article class="oss-main reveal">
+          <div class="oss-top">
+            <p class="mono-label">MDN WEB DOCS · ZH-CN</p>
+            <span class="chip chip-live">持续提交</span>
+          </div>
+          <h3>中文文档翻译与维护</h3>
+          <p class="oss-copy">给 MDN 中文文档做翻译和校对，覆盖 HTML、CSS、JavaScript 与 Web API。翻译是另一种读文档的方式：为了把一个页面说清楚，得先把规范读一遍。这件事不在 KPI 里，靠的是同一个习惯。</p>
+          <dl class="oss-numbers">
+            <div><dt>已合并 PR</dt><dd>783</dd></div>
+            <div><dt>提交 PR</dt><dd>806</dd></div>
+            <div><dt>参与仓库</dt><dd>1 <span>mdn/translated-content</span></dd></div>
+          </dl>
+          <a class="text-link" href="https://github.com/mdn/translated-content/pulls?q=is%3Apr+author%3AT34-active" target="_blank" rel="noopener noreferrer">看我的 PR<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </article>
+
+        <div class="oss-side">
+          <a class="repo-card reveal" href="https://t34-active.github.io/barbell-financial-console/" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><h3>barbell-financial-console</h3><span class="repo-stars">★ 3</span></div>
+            <p>跨币种杠铃策略个人资产控制台。Vue 3 + TypeScript，205 commits。</p>
+            <div class="repo-foot"><span class="lang"><i style="--c:#41b883"></i>Vue</span><span class="repo-demo">在线演示 ↗</span></div>
+          </a>
+          <a class="repo-card reveal" style="--d:.06s" href="https://github.com/T34-active/admin-template" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><h3>admin-template</h3><span class="repo-stars">★ 0</span></div>
+            <p>管理系统模板，RuoYi-Vue3 基底；被公司后台与银邦复用。</p>
+            <div class="repo-foot"><span class="lang"><i style="--c:#41b883"></i>Vue</span><span class="repo-demo">仓库 ↗</span></div>
+          </a>
+          <a class="repo-card reveal" style="--d:.12s" href="https://t34-active.github.io/java-for-frontend-devs/" target="_blank" rel="noopener noreferrer">
+            <div class="repo-head"><h3>java-for-frontend-devs</h3><span class="repo-stars">★ 0</span></div>
+            <p>写给有经验前端工程师的 Java 全栈学习仓库，带在线站点。</p>
+            <div class="repo-foot"><span class="lang"><i style="--c:#3572A5"></i>Python / Java</span><span class="repo-demo">在线 ↗</span></div>
+          </a>
+        </div>
+      </div>
+
+      <figure class="heatmap-panel reveal" id="heatmapPanel">
+        <figcaption class="heatmap-head">
+          <div>
+            <p class="mono-label">GITHUB ACTIVITY · 近一年</p>
+            <p class="heatmap-total"><strong id="contribTotal">—</strong> 次贡献</p>
+          </div>
+          <div class="heatmap-side">
+            <span><b id="streakBest">—</b> 天最长连续</span>
+            <span><b id="repoCount">—</b> 个公开仓库</span>
+          </div>
+        </figcaption>
+        <div class="heatmap-wrap">
+          <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+          <div class="heatmap-body">
+            <div class="heatmap-weekdays" aria-hidden="true"><span>一</span><span>三</span><span>五</span></div>
+            <div class="heatmap-grid" id="heatmapGrid" role="img" aria-label="近一年 GitHub 贡献热力图"></div>
+          </div>
+        </div>
+        <div class="heatmap-foot">
+          <span class="mono">更新于 <span id="dataDate">2026.12</span> · 数据来自 GitHub</span>
+          <span class="legend" aria-hidden="true">少<span class="lv lv0"></span><span class="lv lv1"></span><span class="lv lv2"></span><span class="lv lv3"></span><span class="lv lv4"></span>多</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section" id="skills" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>04</i> CAPABILITIES</p>
+        <h2 id="skillsTitle">能力<em>六件反复发生的事</em></h2>
+        <p class="sec-note">每一条都有对应的交付物，不是形容词。</p>
+      </header>
+
+      <div class="cap-grid">
+        <article class="cap reveal">
+          <span class="cap-no">01</span>
+          <h3>外部对接</h3>
+          <p>银联商务、人保 / 平安 / 中华联合、土巴兔。需求确认、接口联调、业务规则落地一条线；文档不全时自建缺口清单与模块对照表。</p>
+        </article>
+        <article class="cap reveal" style="--d:.05s">
+          <span class="cap-no">02</span>
+          <h3>抽象建模</h3>
+          <p>多品牌多端一套代码、险种模板化、9 套系统一壳九站。新交付从「重新开发」变成「改配置 + 接接口」。</p>
+        </article>
+        <article class="cap reveal" style="--d:.1s">
+          <span class="cap-no">03</span>
+          <h3>团队沉淀</h3>
+          <p>后台模板升级为公司标准底座；踩坑记录、接口文档、缺失接口清单，写成别人能直接用的东西。</p>
+        </article>
+        <article class="cap reveal">
+          <span class="cap-no">04</span>
+          <h3>多线交付</h3>
+          <p>40+ 页面 App、80+ 页面进件系统、9 套系统 18 站同期推进，靠优先级排序和模板化扛住时间压力。</p>
+        </article>
+        <article class="cap reveal" style="--d:.05s">
+          <span class="cap-no">05</span>
+          <h3>风险合规</h3>
+          <p>资金链路三层防护、投保全链路留痕可审计、隐私字段多类脱敏。高敏业务宁可多做一层。</p>
+        </article>
+        <article class="cap reveal" style="--d:.1s">
+          <span class="cap-no">06</span>
+          <h3>长期自驱</h3>
+          <p>MDN 700+ 次提交不是 KPI；技术写作、开源协作、自建工具，都出于同一个习惯。</p>
+        </article>
+      </div>
+
+      <div class="stack reveal">
+        <p class="mono-label">工具 / STACK</p>
+        <ul class="chips">
+          <li>Vue 3</li><li>TypeScript</li><li>Pinia</li><li>Vue Router</li><li>Vite</li><li>uni-app</li><li>ECharts</li><li>Playwright</li><li>Vitest</li><li>pnpm</li><li>Node.js</li><li>GitHub Actions</li><li>nginx</li><li>Java / Spring Boot<i>学习中</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PATH ===== -->
+  <section class="section section-path" id="path" aria-labelledby="pathTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>05</i> PATH</p>
+        <h2 id="pathTitle">轨迹<em>从页面到资金链路，再到批量交付</em></h2>
+      </header>
+
+      <div class="path-grid">
+        <ol class="timeline">
+          <li class="reveal"><span class="t-year">2021.04</span><div><h3>入职新时空</h3><p>深圳市新时空智能系统有限公司 · 前端开发。第一件事是代付 App，负责钱包与资金流水。</p></div></li>
+          <li class="reveal"><span class="t-year">2021 — 2023</span><div><h3>把资金链路立住</h3><p>绑卡、支付密码、余额、流水；报文加密、防调试加固、敏感操作二次校验三层防护。一套 uni-app 代码出 Android / iOS / H5 / 小程序。</p></div></li>
+          <li class="reveal"><span class="t-year">2024</span><div><h3>从单品牌到多品牌</h3><p>主题、域名、Token 抽进构建配置，一套代码出双品牌；前后端类型由 openapi-ts 生成，不一致在编译期暴露。</p></div></li>
+          <li class="reveal"><span class="t-year">2025</span><div><h3>可回溯，从 0 到 1</h3><p>独立完成投保可回溯前端：逐帧还原、嵌套事件解包、四类脱敏、多段会话拼接。回放引擎封装成可复用模块。</p></div></li>
+          <li class="reveal"><span class="t-year">2026</span><div><h3>模板化批量交付</h3><p>6 个险种投保矩阵；一次立项交付 9 套管理端、双品牌双环境 18 站、累计 193 个视图。同时把 MDN 中文文档做到 783 个已合并 PR。</p></div></li>
+          <li class="reveal"><span class="t-year">2026.12</span><div><h3>这个页面</h3><p>手写 HTML / CSS / JavaScript，没有框架、没有构建、没有追踪。</p></div></li>
+        </ol>
+
+        <aside class="path-side reveal" style="--d:.1s">
+          <p class="mono-label">EDUCATION</p>
+          <div class="edu">
+            <h3>湖南文理学院</h3>
+            <p>计算机科学与技术 · 本科</p>
+            <span>2022 — 2024</span>
+          </div>
+          <div class="edu">
+            <h3>惠州经济职业技术学院</h3>
+            <p>计算机应用技术 · 大专</p>
+            <span>2017 — 2020</span>
+          </div>
+          <p class="mono-label" style="margin-top:32px">ELSEWHERE</p>
+          <ul class="elsewhere">
+            <li><a href="https://github.com/T34-active" target="_blank" rel="noopener noreferrer">GitHub<span>@T34-active</span></a></li>
+            <li><a href="https://github.com/mdn/translated-content/pulls?q=is%3Apr+author%3AT34-active" target="_blank" rel="noopener noreferrer">MDN 中文文档<span>783 个 PR</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section section-contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-index"><i>06</i> CONTACT</p>
+        <h2 id="contactTitle">聊聊<em>有岗位，或者想聊支付前端</em></h2>
+      </header>
+
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <p>找前端 / 全栈，或者想聊资金链路的抽象、MDN 翻译怎么提 PR，都欢迎。我在深圳，邮件回得最快。</p>
+          <div class="contact-mail">
+            <a href="mailto:a591342974@gmail.com" class="mail-link">a591342974<wbr>@gmail.com</a>
+            <button class="copy-btn" id="copyMail" type="button" data-mail="a591342974@gmail.com" aria-label="复制邮箱地址">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
+              <span>复制</span>
+            </button>
+          </div>
+        </div>
+
+        <ul class="contact-links reveal" style="--d:.08s">
+          <li><a href="https://github.com/T34-active" target="_blank" rel="noopener noreferrer"><span>GitHub</span><i>代码、PR 与仓库</i><b>↗</b></a></li>
+          <li><a href="https://github.com/mdn/translated-content/pulls?q=is%3Apr+author%3AT34-active" target="_blank" rel="noopener noreferrer"><span>MDN PRs</span><i>783 个已合并</i><b>↗</b></a></li>
+          <li><a href="mailto:a591342974@gmail.com"><span>Email</span><i>a591342974@gmail.com</i><b>↗</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 陈思腾 · 720</p>
+    <p class="foot-mid">手写 HTML / CSS / JavaScript，没有框架和追踪 · 数据更新 <span id="footDate">2026.12.16</span></p>
+    <p><a href="https://github.com/T34-active/t34-active.github.io" target="_blank" rel="noopener noreferrer">本站源码 ↗</a></p>
+  </div>
+</footer>
+
+<!-- ===== 项目详情模板（无 JS 时不影响主内容） ===== -->
+<template id="case-daifu">
+  <p class="case-kicker">2021 — 至今 · 金融代付</p>
+  <h3>代付金融应用</h3>
+  <p class="case-lede">金融代付产品的用户端、商户后台与运营后台，支撑绑卡、支付密码、钱包与资金流水。我负责用户端钱包与资金流水模块。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>一套 uni-app 代码出 Android / iOS / H5 / 微信小程序，同时支撑新时空与银邦双品牌；</li>
+      <li>资金链路三层防护：报文加密、防调试加固、敏感操作二次校验；</li>
+      <li>构建期按品牌注入 Logo、主题与原生资源，主题、域名、Token 按品牌隔离；</li>
+      <li>用 openapi-ts 由后端接口生成类型，前后端字段不一致在编译期暴露。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>新品牌不再新开项目，改配置重新构建即可；前后端类型问题不必等到联调才发现。</p>
+    <h4>技术</h4><p class="case-tags">uni-app · Vue 3 · TypeScript · openapi-ts</p></div>
+  </div>
+</template>
+
+<template id="case-ums">
+  <p class="case-kicker">银联商务 · 自助签约</p>
+  <h3>银联商户自助进件</h3>
+  <p class="case-lede">对接银联商务 UMS 自助签约，跑通采集、先审、推送银商、对公验证、前台签约、入网查询全流程，80+ 页面。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>业务员 / 审核员双入口，全流程状态流转，每一步留日志可审计；</li>
+      <li>基于 RuoYi-Vue3 抽通用后台模板，Vitest 与 GitHub Actions 挂在发版前；</li>
+      <li>对接银联商务与第三方渠道，需求确认、接口联调、业务规则落地一条线；</li>
+      <li>接口文档与踩坑记录沉淀成团队资料，银邦品牌复用同一模板上线。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>新后台从「搭壳」变成「改配置」；进件全流程可追溯，验收方按日志逐项核对。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3 · TypeScript · RuoYi-Vue3 · Vitest · GitHub Actions</p></div>
+  </div>
+</template>
+
+<template id="case-insurance">
+  <p class="case-kicker">2026 · 保险</p>
+  <h3>保险投保页矩阵</h3>
+  <p class="case-lede">6 个险种投保 H5（人保、平安、中华联合等保司与土巴兔等渠道），加保单查询与保险商城小程序；每个险种一套算价 / 出单接口。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>首个险种从 0 到 1，再抽成模板：页面结构、接口层、投保状态机定死，险种差异只留配置；</li>
+      <li>三方 UI 缺陷用 pnpm patch 固定，openapi-ts-request 生成请求层与类型；</li>
+      <li>12 条 Playwright 用例挂在 prebuild:h5，不过不放包；</li>
+      <li>单险种工程 70+ 组件文件，新险种从重新开发变成改配置、接接口。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>6 个险种共用一套结构，联调成本压到接口层；出包前有自动化门禁。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3 · TypeScript · pnpm · Playwright · openapi-ts-request</p></div>
+  </div>
+</template>
+
+<template id="case-nine">
+  <p class="case-kicker">2026 · 一次立项，九套系统</p>
+  <h3>天地一体化九系统</h3>
+  <p class="case-lede">一次立项交付 9 套独立软件（FE3 / FE4、货运跟踪、智能仓储、物流优化、客户画像、卫星链路分析、账户、客户管理），双品牌双环境共 18 站。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>品牌、主题、标题、接口前缀、Favicon、Token 全走 env，9 套共用一套工程结构；</li>
+      <li>后端 swagger 缺字段时按版本存快照，维护模块对照与缺失接口清单，前端照清单开发；</li>
+      <li>每站配 nginx 样板与部署清单，验收方逐项核对。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>单站 11–72 页，累计 193 个视图；新增一套系统是复制工程、改配置、接接口。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3 · Vite · TypeScript · nginx · env 配置化</p></div>
+  </div>
+</template>
+
+<template id="case-trace">
+  <p class="case-kicker">2025 — 2026 · 监管留痕</p>
+  <h3>投保可回溯系统</h3>
+  <p class="case-lede">投保过程需满足监管回溯，按单号拉取录制数据，逐帧还原投保操作。我从 0 到 1 独立完成前端，回放引擎封装为可复用模块。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>递归解包多层嵌套业务事件（最深 8 层）定位回放批次；</li>
+      <li>4 类正则脱敏加负向断言，明文与脱敏一键切换；</li>
+      <li>多段会话拼接、间隔压缩、倍速与进度拖拽，长录制文件连续回放；</li>
+      <li>回放引擎抽成模块，可直接接下一个险种。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>投保过程可按单号完整还原，满足监管核查；回放能力不再一次性交付。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3 · TypeScript · Canvas / DOM 回放 · 正则脱敏</p></div>
+  </div>
+</template>
+
+<div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-label="项目详情" hidden>
+  <div class="case-backdrop" data-close></div>
+  <div class="case-panel" role="document">
+    <button class="case-close" type="button" data-close aria-label="关闭详情"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="case-content" id="caseContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // 兜底：若 main.js 未能执行，2.6 秒后让所有 reveal 内容直接可见。
+  window.setTimeout(function () {
+    if (!window.__SITE_READY) {
+      var items = document.querySelectorAll('.reveal');
+      for (var i = 0; i < items.length; i++) items[i].classList.add('is-in');
+    }
+  }, 2600);
+</script>
+</body>
+</html>

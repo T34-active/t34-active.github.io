@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 这一页不在了｜陈思腾</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    var q = /[?&]theme=(light|dark)/.exec(location.search);
+    t = (q && q[1]) || t || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  .err {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .err::before {
+    content: "";
+    position: absolute;
+    top: -30vh;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow), transparent 62%);
+    pointer-events: none;
+  }
+  .err-inner { position: relative; z-index: 2; }
+  .err-code {
+    font-size: clamp(110px, 22vw, 220px);
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    margin: 10px 0 8px;
+    background: linear-gradient(170deg, var(--text) 30%, var(--accent-text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .err h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 600; letter-spacing: -0.02em; }
+  .err p.lede { margin: 14px auto 0; max-width: 30em; color: var(--muted); font-size: 14.5px; }
+  .err-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+  .err-foot { margin-top: 46px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; color: var(--faint); text-transform: uppercase; }
+  .err-foot a { border-bottom: 1px solid var(--line-2); text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body>
+<main class="err">
+  <div class="err-inner">
+    <p class="mono-label">ERROR 404 · NOT FOUND</p>
+    <p class="err-code">404</p>
+    <h1>这一页不在了</h1>
+    <p class="lede">地址可能改过，或者从来没存在过。要不回首页看看？</p>
+    <div class="err-actions">
+      <a class="btn btn-primary" href="/">回首页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="https://github.com/T34-active" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+    <p class="err-foot">陈思腾 · 720 — <a href="mailto:a591342974@gmail.com">a591342974@gmail.com</a></p>
+  </div>
+</main>
+</body>
+</html>

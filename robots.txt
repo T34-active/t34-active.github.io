@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://t34-active.github.io/sitemap.xml
