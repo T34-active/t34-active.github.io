@@ -136,7 +136,7 @@
           <span class="hero-alias">aka <b>720</b> · @T34-active</span>
         </h1>
         <p class="hero-statement reveal" style="--d:.08s">把重复的业务收敛成<em>模板</em>，<br>把不能出错的链路<em>守住</em>。</p>
-        <p class="hero-lede reveal" style="--d:.16s">6 年，金融支付系统的交付现场。代付资金链路、银联 UMS 自助进件、6 个险种的投保矩阵，一次立项长成 9 套系统、18 个站。</p>
+        <p class="hero-lede reveal" style="--d:.16s">6 年都在金融支付这条线上。代付的资金链路、银联 UMS 自助进件、6 个险种的投保页，还有一个立项长出来的 9 套后台、18 个站。</p>
         <p class="hero-proof reveal" style="--d:.2s">
           <a class="proof" href="https://github.com/mdn/translated-content/pulls?q=is%3Apr+author%3AT34-active+is%3Amerged" target="_blank" rel="noopener noreferrer">
             <span class="proof-mark">MDN</span>
@@ -193,9 +193,9 @@
 
       <div class="about-grid">
         <div class="about-text reveal">
-          <p class="lead">我是陈思腾，网上叫 720。2021 年 4 月进新时空做支付，后来把交付本身也做成了系统。</p>
+          <p class="lead">我是陈思腾，网上叫 720。2021 年 4 月进新时空做支付，后来开始把重复的交付往模板上搬。</p>
           <p>第一年做代付 App 的钱包和资金流水——绑卡、支付密码、余额、流水，这些地方错一次就是事故，所以报文加密、防调试加固、敏感操作二次校验是一层层加上去的。后来接银联商务 UMS 的自助进件，80 多个页面，从信息采集一路跟到入网查询。</p>
-          <p>再往后是复制改造：保险投保页抽成模板，复制到 6 个险种；今年一次立项交付 9 套管理端，双品牌双环境 18 个站点，同一个后台壳改配置出来。</p>
+          <p>再往后是复制改造。保险投保页抽成模板，复制到 6 个险种；今年一次立项交付 9 套管理端，双品牌双环境 18 个站点，同一个后台壳改配置出来。</p>
           <p>重复的业务我不太愿意做第二遍手工。能配置化的差异就塞进 env，能从接口生成的类型就不手写，踩过的坑至少写成别人能直接用的文档。做不到的时候，我会承认是没抽象好。</p>
           <p class="about-now"><span>最近</span>在补 Java 和后端，学习记录放在 <a href="https://github.com/T34-active/java-for-frontend-devs" target="_blank" rel="noopener noreferrer">java-for-frontend-devs</a>。</p>
         </div>
@@ -315,7 +315,7 @@
             <span class="chip chip-live">CORE CONTRIBUTOR</span>
           </div>
           <h3>中文文档翻译与维护</h3>
-          <p class="oss-copy">给 MDN 中文文档做翻译和校对，覆盖 HTML、CSS、JavaScript 与 Web API。翻译是另一种读文档的方式：为了把一个页面说清楚，得先把规范读一遍。这件事不在 KPI 里，靠的是同一个习惯。</p>
+          <p class="oss-copy">给 MDN 中文文档做翻译和校对，HTML、CSS、JavaScript 和 Web API 都碰过。翻译也是读文档，要把一个页面说清楚，得先把规范翻一遍。这事不在 KPI 里，纯粹是自己愿意做。</p>
           <dl class="oss-numbers">
             <div><dt>已合并 PR</dt><dd>783</dd></div>
             <div><dt>提交 PR</dt><dd>806</dd></div>
@@ -433,7 +433,7 @@
         <article class="cap reveal" style="--d:.1s">
           <span class="cap-no">06</span>
           <h3>长期自驱</h3>
-          <p>MDN 700+ 次提交不是 KPI；技术写作、开源协作、自建工具，都出于同一个习惯。</p>
+          <p>MDN 那些提交不在 KPI 里。技术写作、开源协作、写小工具，都是自己愿意做的事。</p>
         </article>
       </div>
 
@@ -451,7 +451,7 @@
     <div class="wrap">
       <header class="sec-head reveal">
         <p class="sec-index"><i>05</i> PATH</p>
-        <h2 id="pathTitle">轨迹<em>从页面到资金链路，再到批量交付</em></h2>
+        <h2 id="pathTitle">轨迹<em>先做页面，再做资金链路，后来开始批量交付</em></h2>
       </header>
 
       <div class="path-grid">
@@ -461,7 +461,7 @@
           <li class="reveal"><span class="t-year">2024</span><div><h3>从单品牌到多品牌</h3><p>主题、域名、Token 抽进构建配置，一套代码出双品牌；前后端类型由 openapi-ts 生成，不一致在编译期暴露。</p></div></li>
           <li class="reveal"><span class="t-year">2025</span><div><h3>可回溯，从 0 到 1</h3><p>独立完成投保可回溯前端：逐帧还原、嵌套事件解包、四类脱敏、多段会话拼接。回放引擎封装成可复用模块。</p></div></li>
           <li class="reveal"><span class="t-year">2026</span><div><h3>模板化批量交付</h3><p>6 个险种投保矩阵；一次立项交付 9 套管理端、双品牌双环境 18 站、累计 193 个视图。同年成为 MDN 中文文档核心贡献者，已合并 PR 783 个。</p></div></li>
-          <li class="reveal"><span class="t-year">2026.12</span><div><h3>这个页面</h3><p>从信息架构、设计系统到每一句文案，一个人写完。零框架、零构建、零外部依赖、零埋点；贡献日历与 PR 数由脚本同步，深浅主题、键盘可达、首屏不闪白。</p></div></li>
+          <li class="reveal"><span class="t-year">2026.12</span><div><h3>这个页面</h3><p>这个页面是手写的，HTML、CSS 和一点 JavaScript，没有框架，也没有构建。贡献日历和 PR 数由一小段脚本从 GitHub 拉下来，深浅主题、键盘 Tab、首屏不闪白都自己调过。</p></div></li>
         </ol>
 
         <aside class="path-side reveal" style="--d:.1s">
