@@ -239,6 +239,7 @@
       window.clearTimeout(closeTimer);
       content.innerHTML = '';
       content.appendChild(tpl.content.cloneNode(true));
+      content.scrollTop = 0;
       if (window.history && history.replaceState) {
         history.replaceState(null, '', '#case-' + id);
       }

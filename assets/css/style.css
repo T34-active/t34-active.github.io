@@ -940,6 +940,8 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
   transition: border-color 0.3s, transform 0.3s var(--ease), background 0.3s;
 }
 .repo-card:hover { border-color: var(--line-2); transform: translateY(-2px); background: var(--surface-2); }
+/* .reveal.is-in 会把 transform 归零，悬停上浮需要更高优先级 */
+.js .repo-card.reveal.is-in:hover { transform: translateY(-2px); }
 .repo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .repo-head h3 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 .repo-stars { font-family: var(--mono); font-size: 10px; color: var(--faint); }
@@ -1233,11 +1235,11 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
 }
 .case-panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(920px, 100%);
   max-height: min(88vh, 900px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: clamp(26px, 4vw, 48px);
+  overflow: hidden;
   border: 1px solid var(--line-2);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -1248,10 +1250,20 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
 }
 .case-modal.is-open .case-backdrop { opacity: 1; }
 .case-modal.is-open .case-panel { transform: none; opacity: 1; }
+/* 顶部固定条：关闭按钮不随正文滚走 */
+.case-top {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  padding: 12px 12px 0;
+}
+.case-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px clamp(26px, 4vw, 48px) clamp(30px, 4vw, 52px);
+}
 .case-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
   display: grid;
   place-items: center;
   width: 38px;
@@ -1343,6 +1355,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
   transform: translateY(-3px);
   box-shadow: 0 26px 60px -34px var(--accent-glow);
 }
+.js .demo.reveal.is-in:hover { transform: translateY(-3px); }
 
 .demo-bar {
   display: flex;
