@@ -205,7 +205,7 @@
   <section class="section" id="work" aria-labelledby="workTitle">
     <div class="wrap">
       <header class="sec-head">
-        <h2 id="workTitle">项目<em>六个真实交付，点开看细节</em></h2>
+        <h2 id="workTitle">项目<em>八个真实交付，点开看细节</em></h2>
         <p class="sec-note"><span>数字来自实际交付</span>，不是估算。</p>
       </header>
 
@@ -266,6 +266,26 @@
               <span class="work-title">车辆记录仪 · 3D 驾驶</span>
               <span class="work-sub">T-BOX 大屏 · 记录仪 · 轨迹回放 · 逐帧数据 · CTWing 实时流</span>
               <span class="work-metrics"><i>2026</i><i>4 个视图</i><i>1,023 帧</i><i>Three.js</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li>
+          <button class="work-row" type="button" data-case="charging" aria-haspopup="dialog">
+            <span class="work-body">
+              <span class="work-title">充换电运营平台</span>
+              <span class="work-sub">站点 / 桩 / 端口 · 订单退款 · 钱包 · 工单 · 双品牌</span>
+              <span class="work-metrics"><i>2026</i><i>2 端</i><i>双品牌</i><i>高德地图</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li>
+          <button class="work-row" type="button" data-case="verify" aria-haspopup="dialog">
+            <span class="work-body">
+              <span class="work-title">实名核验系统</span>
+              <span class="work-sub">身份证查询 · 人脸活体 · 工商 / 司法 / 运营商 · 按项支付</span>
+              <span class="work-metrics"><i>2026</i><i>uni-app</i><i>H5</i><i>5 类核验</i></span>
             </span>
             <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -596,6 +616,38 @@
     </ul></div>
     <div><h4>结果</h4><p>4 个视图共用同一份轨迹数据；1,023 帧回放稳定，切页不掉线。</p>
     <h4>技术</h4><p class="case-tags">Vue 3.5 · TypeScript · Three.js · 高德地图 · WSS · ECharts</p></div>
+  </div>
+</template>
+
+<template id="case-charging">
+  <p class="case-kicker">2026 · 新能源充换电</p>
+  <h3>充换电运营平台</h3>
+  <p class="case-lede">充电桩运营后台加 uni-app 用户端：站点、桩、端口、遥测、订单与退款、钱包、工单、租户；同一仓库按环境切新时空与银邦两套品牌。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>后台 Vue 3 + TypeScript + Vite 8，Element Plus / Pinia / UnoCSS / ECharts，高德地图做站点选点与分布；</li>
+      <li>站点—桩—端口三级模型，遥测与事件、订单 / 退款、钱包、工单、租户权限各自成模块；</li>
+      <li>双品牌（xsk / yb）走环境文件，标题、主题、Token Key、开发端口按品牌隔离，一套代码两套站；</li>
+      <li>用户端 uni-app 出 H5 / 微信小程序 / App，充电与换电共用订单与支付层。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>两套品牌站共用一套代码；运营后台覆盖建站、订单退款到工单的日常操作。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3 · TypeScript · Vite · Element Plus · UnoCSS · ECharts · 高德地图 · uni-app</p></div>
+  </div>
+</template>
+
+<template id="case-verify">
+  <p class="case-kicker">2026 · 实名核验</p>
+  <h3>实名核验系统</h3>
+  <p class="case-lede">面向实名核验与信息核查的 uni-app 客户端：登录授权后查身份证、做 H5 活体人脸，核企业工商、个人司法与运营商要素，按查询项支付。</p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>H5 为主，保留微信小程序与 App 工程能力；手机号登录，隐私协议与个人信息授权前置；</li>
+      <li>身份信息查询、H5 活体核身、个人司法信息、企业工商与法人核验、运营商二 / 三要素；</li>
+      <li>统一 http 封装与请求 / 路由拦截，未登录访问业务入口先回登录；</li>
+      <li>按查询项下单支付，结果与订单状态对齐；「我的」页展示账户余额。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>一套客户端覆盖 5 类核验能力；查询、支付、结果形成闭环。</p>
+    <h4>技术</h4><p class="case-tags">uni-app 3 · Vue 3 · TypeScript · Vite 5 · Pinia · wot-ui · UnoCSS</p></div>
   </div>
 </template>
 
