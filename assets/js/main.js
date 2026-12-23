@@ -1,5 +1,5 @@
 /* ==========================================================================
-   main.js — 交互：主题、导航、滚动、reveal、数字、项目弹层、热力图、复制
+   main.js — 交互：主题、导航、滚动、项目弹层、热力图、复制
    无依赖。所有初始化独立 try/catch，单点失败不影响其余。
    ========================================================================== */
 (function () {
@@ -97,16 +97,12 @@
     var bar = $('.scroll-progress i');
     var sections = $$('main section[id]');
     var navLinks = $$('.nav a');
-    var railLinks = $$('.rail a');
     var ticking = false;
 
     function setActive(id) {
       navLinks.forEach(function (a) {
         if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
-      });
-      railLinks.forEach(function (a) {
-        a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
       });
     }
 
@@ -123,10 +119,7 @@
         if (sections[i].offsetTop <= probe) current = sections[i].id;
       }
       if (current) setActive(current);
-      else {
-        navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
-        railLinks.forEach(function (a) { a.classList.remove('is-active'); });
-      }
+      else navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
     }
 
     function request() {
@@ -138,76 +131,6 @@
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     update();
-
-    /* 光标聚光（仅精确指针，尊重 reduced motion） */
-    var canHover = false;
-    try { canHover = window.matchMedia('(pointer: fine)').matches; } catch (e) { /* noop */ }
-    if (!canHover || reduced) return;
-
-    var mx = 0, my = 0, raf = 0;
-    doc.body.classList.add('has-pointer');
-    window.addEventListener('pointermove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      if (raf) return;
-      raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        root.style.setProperty('--mx', mx + 'px');
-        root.style.setProperty('--my', my + 'px');
-      });
-    }, { passive: true });
-  });
-
-  /* ---------------------------------------------------------------- reveal */
-  safe('reveal', function () {
-    var items = $$('.reveal');
-    if (!items.length) return;
-    if (!('IntersectionObserver' in window) || reduced) {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  });
-
-  /* --------------------------------------------------------------- counters */
-  safe('counters', function () {
-    var nums = $$('[data-count]');
-    if (!nums.length) return;
-
-    function run(el) {
-      var target = parseFloat(el.getAttribute('data-count')) || 0;
-      if (reduced) { el.textContent = String(target); return; }
-      var start = performance.now();
-      var dur = 1100;
-      function tick(now) {
-        var t = Math.min(1, (now - start) / dur);
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) window.requestAnimationFrame(tick);
-      }
-      window.requestAnimationFrame(tick);
-    }
-
-    if (!('IntersectionObserver' in window)) {
-      nums.forEach(run);
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          run(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (el) { io.observe(el); });
   });
 
   /* ------------------------------------------------------------ project modal */
