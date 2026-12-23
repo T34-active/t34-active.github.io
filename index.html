@@ -150,7 +150,7 @@
           <div><dt>NOW</dt><dd>新时空智能系统</dd></div>
           <div><dt>BASE</dt><dd>深圳 · China</dd></div>
           <div><dt>SINCE</dt><dd>2021.04</dd></div>
-          <div><dt>FOCUS</dt><dd>支付 / 保险 / 后台</dd></div>
+          <div><dt>FOCUS</dt><dd>支付 / 保险 / 车联网</dd></div>
         </dl>
         <div class="profile-status"><span class="status-dot" aria-hidden="true"></span>开放机会 · 产品工程 / Web 平台</div>
         <p class="profile-foot mono">MDN CORE CONTRIBUTOR · ZH-CN</p>
@@ -205,8 +205,8 @@
   <section class="section" id="work" aria-labelledby="workTitle">
     <div class="wrap">
       <header class="sec-head">
-        <h2 id="workTitle">项目<em>五个真实交付，点开看细节</em></h2>
-        <p class="sec-note">按时间倒序。<span>数字来自实际交付</span>，不是估算。</p>
+        <h2 id="workTitle">项目<em>六个真实交付，点开看细节</em></h2>
+        <p class="sec-note"><span>数字来自实际交付</span>，不是估算。</p>
       </header>
 
       <ol class="work-list">
@@ -256,6 +256,16 @@
               <span class="work-title">投保可回溯系统</span>
               <span class="work-sub">按单号拉取录制数据，逐帧还原投保操作 · 监管留痕</span>
               <span class="work-metrics"><i>2025 — 2026</i><i>0 → 1</i><i>最深 8 层</i><i>4 类脱敏</i></span>
+            </span>
+            <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </li>
+        <li>
+          <button class="work-row" type="button" data-case="vehicle" aria-haspopup="dialog">
+            <span class="work-body">
+              <span class="work-title">车辆记录仪 · 3D 驾驶</span>
+              <span class="work-sub">T-BOX 大屏 · 记录仪 · 轨迹回放 · 逐帧数据 · CTWing 实时流</span>
+              <span class="work-metrics"><i>2026</i><i>4 个视图</i><i>1,023 帧</i><i>Three.js</i></span>
             </span>
             <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -407,7 +417,7 @@
       <div class="stack">
         <p class="mono-label">工具</p>
         <ul class="chips">
-          <li>Vue 3</li><li>TypeScript</li><li>Pinia</li><li>Vue Router</li><li>Vite</li><li>uni-app</li><li>ECharts</li><li>Playwright</li><li>Vitest</li><li>pnpm</li><li>Node.js</li><li>GitHub Actions</li><li>nginx</li><li>Java / Spring Boot<i>学习中</i></li>
+          <li>Vue 3</li><li>TypeScript</li><li>Pinia</li><li>Vue Router</li><li>Vite</li><li>uni-app</li><li>ECharts</li><li>Three.js</li><li>高德地图</li><li>Playwright</li><li>Vitest</li><li>pnpm</li><li>Node.js</li><li>GitHub Actions</li><li>nginx</li><li>Java / Spring Boot<i>学习中</i></li>
         </ul>
       </div>
     </div>
@@ -484,7 +494,7 @@
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p>© 2026 陈思腾 · 720</p>
-    <p class="foot-mid">数据更新 <span id="footDate">2026.12.16</span></p>
+    <p class="foot-mid">数据更新 <span id="footDate">2026.12.23</span></p>
     <p><a href="https://github.com/T34-active/t34-active.github.io" target="_blank" rel="noopener noreferrer">本站源码 ↗</a></p>
   </div>
 </footer>
@@ -566,6 +576,26 @@
     </ul></div>
     <div><h4>结果</h4><p>投保过程可按单号完整还原，满足监管核查；回放能力不再一次性交付。</p>
     <h4>技术</h4><p class="case-tags">Vue 3 · TypeScript · Canvas / DOM 回放 · 正则脱敏</p></div>
+  </div>
+</template>
+
+<template id="case-vehicle">
+  <p class="case-kicker">2026 · 车联网 / 数据可视化</p>
+  <h3>车辆记录仪 · 3D 驾驶</h3>
+  <p class="case-lede">把车载 T-BOX 和记录仪的 IMU / GPS 数据做成能回放的大屏：高德地图轨迹、WebSocket 实时帧、Three.js 整车姿态与街景。数据来自电信 CTWing，前端不造数据。</p>
+  <figure class="case-shot">
+    <img src="assets/img/vehicle-3d.jpg" alt="车辆记录仪 3D 驾驶页：街景中的整车、回放控制条与逐帧数据明细表" width="1280" height="754" loading="lazy" decoding="async">
+  </figure>
+  <p class="case-live"><a href="https://vehiclerecord.ntsitech.com" target="_blank" rel="noopener noreferrer">在线演示：vehiclerecord.ntsitech.com ↗</a><span>演示环境任意账号密码可进</span></p>
+  <div class="case-cols">
+    <div><h4>我做了什么</h4><ul>
+      <li>T-BOX 与记录仪两套大屏共用一套数据层：实时帧走 WSS，历史走 REST，断流补点与帧号回退各自处理；</li>
+      <li>3D 驾驶整页场景：Ferrari GLB + Draco，加载失败回退程序车模；PBR 地面、夜景，跟车 / 贴地 / 环绕三种机位；</li>
+      <li>真实设备帧里 IMU 采样为 0，轨迹改成纯几何平滑（清洗 → 拐角圆角 → 空窗桥接 → 切线航向 → 二次平滑），IMU 只解姿态；</li>
+      <li>缓存 WSS 连接与解析结果，切换大屏 / 记录仪 / 3D 页面不重连、不重复拉帧；verify-smoothing 30/30。</li>
+    </ul></div>
+    <div><h4>结果</h4><p>4 个视图共用同一份轨迹数据；1,023 帧回放稳定，切页不掉线。</p>
+    <h4>技术</h4><p class="case-tags">Vue 3.5 · TypeScript · Three.js · 高德地图 · WSS · ECharts</p></div>
   </div>
 </template>
 
